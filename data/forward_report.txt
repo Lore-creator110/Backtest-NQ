@@ -1,0 +1,20 @@
+FORWARD TEST — aggiornato al 2026-11-23  (58 sessioni)
+
+2026-11-19  apertura SOPRA la VA di ieri (VAH 27281.25 / VAL 27087.00, open 27663.75)
+  CFG1_vwap_M3_rr3_h17         17:12 long  entry 27276.25 stop 27201.50 -> stop      -1.01 R
+  CFG1_vwap_M3_rr3_h17         17:21 long  entry 27282.50 stop 27221.00 -> stop      -1.01 R
+  CFG1_vwap_M3_rr3_h17         17:33 long  entry 27277.75 stop 27224.75 -> stop      -1.01 R
+  CFG2_bordo_long_M2_rr2       17:40 long  entry 27393.25 stop 27275.50 -> stop      -1.00 R
+  CFG3_bordo_long_allTF_rr2    17:38 long  entry 27366.00 stop 27275.00 -> stop      -1.00 R
+  CFG3_bordo_long_allTF_rr2    17:40 long  entry 27393.25 stop 27275.50 -> stop      -1.00 R
+
+2026-11-20  apertura SOTTO la VA di ieri (VAH 27291.75 / VAL 26578.25, open 26322.00)
+  nessun trigger
+
+2026-11-23  apertura SOPRA la VA di ieri (VAH 26368.00 / VAL 25494.50, open 26878.50)
+  nessun trigger
+
+TOTALI DAL 2026-09-01
+  CFG1_vwap_M3_rr3_h17          67 trade  win rate  11.9%  expectancy -0.106 R  totale -7.1 R (-7690 USD)
+  CFG2_bordo_long_M2_rr2         9 trade  win rate  11.1%  expectancy -0.079 R  totale -0.7 R (-3400 USD)
+  CFG3_bordo_long_allTF_rr2     50 trade  win rate  16.0%  expectancy -0.290 R  totale -14.5 R (-10140 USD)

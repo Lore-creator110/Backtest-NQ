@@ -1,0 +1,13 @@
+{
+ "ultimo_avvio": "2026-12-02 23:26:20",
+ "esito": "ok",
+ "messaggio": "3 sessioni nuove; spesa stimata 2.65 $; ancora da fare: 7",
+ "ultima_fine": "2026-12-02 23:27:45",
+ "sessioni_nuove": [
+  "2026-11-19",
+  "2026-11-20",
+  "2026-11-23"
+ ],
+ "spesa_stimata_usd": 2.65,
+ "ultima_sessione_nel_registro": "2026-11-23"
+}

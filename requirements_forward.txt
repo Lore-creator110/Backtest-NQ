@@ -1,0 +1,5 @@
+# Librerie per scripts/61_forward_test.py (usate da GitHub Actions)
+numpy
+pandas
+pyarrow
+databento

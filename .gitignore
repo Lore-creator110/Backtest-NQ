@@ -1,0 +1,20 @@
+# Nel repo vanno solo gli script e i file del forward test.
+# I dati pesanti del backtest (2 GB) restano sul PC.
+data/*
+!data/forward/
+!data/forward_log.csv
+!data/forward_report.txt
+!data/forward_run.log
+!data/forward_stato.json
+data/forward.lock
+data/forward/*.tmp
+
+# Mai nel repo: la API key (su GitHub va nel secret DATABENTO_API_KEY)
+databento_key.txt
+
+video/
+notebooks/
+*.xlsx
+__pycache__/
+*.pyc
+.ipynb_checkpoints/

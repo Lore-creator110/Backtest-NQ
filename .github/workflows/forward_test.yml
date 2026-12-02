@@ -1,0 +1,102 @@
+# Forward test NQ: gira da solo sui server di GitHub, ogni giorno, PC acceso o spento.
+# Risultati salvati nel repo (data/forward_*.{csv,txt,log,json}, data/forward/) e nel README.
+name: Forward test NQ
+
+on:
+  schedule:
+    # Orari UTC. La sessione NY del giorno D e' disponibile su Databento circa 8 ore dopo la
+    # chiusura, quindi verso le 06:00 italiane di D+1: si gira la mattina dopo.
+    - cron: "40 6 * * *"    # 07:40 ora italiana d'inverno (08:40 d'estate)
+    - cron: "40 8 * * *"    # ripetizione due ore dopo: copre un avvio saltato o dati non ancora pronti
+  workflow_dispatch:
+    inputs:
+      opzioni:
+        description: "Opzioni extra per lo script (es. --tutte per smaltire tutto l'arretrato, oppure --da 2026-11-19)"
+        required: false
+        default: ""
+
+# Mai due esecuzioni insieme (lo script ha gia' il suo lock, ma cosi' non si pestano i push)
+concurrency:
+  group: forward-test
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  forward:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      TZ: Europe/Rome          # lo script usa l'orologio locale: deve essere quello italiano
+      PYTHONUNBUFFERED: "1"
+
+    steps:
+      - name: Scarica il repo
+        uses: actions/checkout@v4
+
+      - name: Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements_forward.txt
+
+      - name: Librerie
+        run: pip install -r requirements_forward.txt
+
+      - name: API key Databento (dal secret DATABENTO_API_KEY)
+        env:
+          KEY: ${{ secrets.DATABENTO_API_KEY }}
+        run: |
+          if [ -z "$KEY" ]; then echo "::error::Manca il secret DATABENTO_API_KEY (Settings > Secrets and variables > Actions)"; exit 1; fi
+          printf '%s\n' "$KEY" > databento_key.txt
+
+      - name: Esegui il forward test
+        run: python scripts/61_forward_test.py --automatico ${{ github.event.inputs.opzioni }}
+
+      - name: Log e riepilogo
+        if: always()
+        run: |
+          rm -f databento_key.txt
+          echo "----- ultime righe di data/forward_run.log -----"
+          tail -n 60 data/forward_run.log || true
+          {
+            echo '```'
+            cat data/forward_report.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Salva i risultati nel repo
+        if: always()
+        run: |
+          rm -f databento_key.txt data/forward.lock
+          {
+            echo "# Forward test NQ"
+            echo
+            echo "Aggiornato automaticamente da GitHub Actions. Ultima esecuzione: $(date '+%d/%m/%Y %H:%M') (ora italiana)."
+            echo
+            echo '```'
+            cat data/forward_report.txt
+            echo '```'
+          } > README.md
+          git config user.name  "forward-test-bot"
+          git config user.email "forward-test-bot@users.noreply.github.com"
+          git add -A data/forward data/forward_log.csv data/forward_report.txt data/forward_run.log data/forward_stato.json README.md
+          if git diff --cached --quiet; then
+            echo "Niente di nuovo da salvare."
+          else
+            git commit -m "forward test $(date '+%Y-%m-%d %H:%M')"
+            git pull --rebase
+            git push
+          fi
+
+      - name: Esito (fallisce il job se lo script ha avuto problemi, cosi' GitHub ti avvisa per email)
+        if: always()
+        run: |
+          python - <<'PY'
+          import json, sys
+          s = json.load(open("data/forward_stato.json", encoding="utf-8"))
+          print(f"esito: {s.get('esito')} - {s.get('messaggio')}")
+          sys.exit(0 if s.get("esito") == "ok" else 1)
+          PY
