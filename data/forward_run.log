@@ -485,3 +485,10 @@ TOTALI DAL 2026-09-01
   CFG2_bordo_long_M2_rr2         9 trade  win rate  11.1%  expectancy -0.079 R  totale -0.7 R (-3400 USD)
   CFG3_bordo_long_allTF_rr2     50 trade  win rate  16.0%  expectancy -0.290 R  totale -14.5 R (-10140 USD)
 5 sessioni nuove; spesa stimata 2.42 $; ancora da fare: 2
+===== 04/12/2026 07:45:07 ===== forward test v2 (automatico)
+Sessioni mancanti: 4  (dal 2026-12-01 al 2026-12-04)
+  (non riesco a leggere l'intervallo disponibile: BentoClientError; provo comunque)
+  2026-12-01: download fallito (BentoClientError: 401 auth_authentication_failed
+Authentication failed.
+documentation: https://databento.com/docs/portal/api-keys)
+0 sessioni nuove; spesa stimata 0.00 $; ancora da fare: 4
