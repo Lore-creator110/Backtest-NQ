@@ -1,6 +1,6 @@
 # Forward test NQ
 
-Aggiornato automaticamente da GitHub Actions. Ultima esecuzione: 10/12/2026 00:42 (ora italiana).
+Aggiornato automaticamente da GitHub Actions. Ultima esecuzione: 11/12/2026 00:31 (ora italiana).
 
 ```
 FORWARD TEST — aggiornato al 2026-11-30  (63 sessioni)
