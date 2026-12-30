@@ -863,3 +863,10 @@ Sessioni mancanti: 22  (dal 2026-12-01 al 2026-12-30)
 Authentication failed.
 documentation: https://databento.com/docs/portal/api-keys)
 0 sessioni nuove; spesa stimata 0.00 $; ancora da fare: 22
+===== 30/12/2026 17:29:07 ===== forward test v2 (automatico)
+Sessioni mancanti: 22  (dal 2026-12-01 al 2026-12-30)
+  (non riesco a leggere l'intervallo disponibile: BentoClientError; provo comunque)
+  2026-12-01: download fallito (BentoClientError: 401 auth_authentication_failed
+Authentication failed.
+documentation: https://databento.com/docs/portal/api-keys)
+0 sessioni nuove; spesa stimata 0.00 $; ancora da fare: 22
